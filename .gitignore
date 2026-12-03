@@ -2,6 +2,5 @@ __pycache__/
 *.zip
 # train images live on the train-part* branches (see README)
 images/train2017/
-# labels live on the `labels` branch (see README)
-annotations/
+# YOLO labels live on the `labels` branch (see README)
 labels/

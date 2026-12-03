@@ -21,8 +21,8 @@ To keep every branch under 1 GB, labels and train images are on separate branche
 
 | Branch | Contents | Size |
 |---|---|---:|
-| `main` | README, `data.yaml`, val2017 images, tools | ~0.14 GB |
-| `labels` | COCO JSON annotations (`annotations/`) + YOLO labels (`labels/`), train + val, plus `data.yaml` | ~0.05 GB |
+| `main` | README, `data.yaml`, COCO JSON annotations (`annotations/`), val2017 images, tools | ~0.18 GB |
+| `labels` | YOLO labels (`labels/`), train + val, plus `data.yaml` | ~0.005 GB |
 | `train-part1` | `images/train2017/` images 1–4,600 | ~0.83 GB |
 | `train-part2` | `images/train2017/` images 4,601–9,200 | ~0.83 GB |
 | `train-part3` | `images/train2017/` images 9,201–13,800 | ~0.83 GB |
@@ -33,13 +33,13 @@ Shards are split by sorted file name. Get everything:
 ```bash
 git clone --single-branch -b main https://github.com/p0ch1n/coco-road-vehicles
 cd coco-road-vehicles
-bash tools/fetch_labels.sh         # annotations/ + labels/
+bash tools/fetch_labels.sh         # YOLO labels -> labels/
 bash tools/fetch_train.sh          # all 4 parts -> images/train2017/
 bash tools/fetch_train.sh 1 2      # or only some parts
 ```
 
-`images/train2017/`, `annotations/` and `labels/` are git-ignored on `main`, so fetched files do not show up as changes.
-Labels only: `git clone --depth 1 -b labels https://github.com/p0ch1n/coco-road-vehicles coco-labels`.
+`images/train2017/` and `labels/` are git-ignored on `main`, so fetched files do not show up as changes.
+YOLO labels only: `git clone --depth 1 -b labels https://github.com/p0ch1n/coco-road-vehicles coco-labels`.
 Or clone a single shard on its own: `git clone --depth 1 -b train-part1 https://github.com/p0ch1n/coco-road-vehicles part1`.
 
 ## Layout
@@ -47,13 +47,13 @@ Or clone a single shard on its own: `git clone --depth 1 -b train-part1 https://
 ```
 images/val2017/*.jpg         # on main
 images/train2017/*.jpg       # on train-part1..4 branches
-annotations/instances_train2017.json   # COCO format, filtered (labels branch)
+annotations/instances_train2017.json   # COCO format, filtered (main)
 annotations/instances_val2017.json
 labels/train2017/*.txt       labels/val2017/*.txt   # YOLO format (labels branch)
 data.yaml                    # Ultralytics YOLO config
 tools/build_subset.py        # script that produced annotations + labels
 tools/fetch_train.sh         # pulls train image shards into images/train2017/
-tools/fetch_labels.sh        # pulls annotations/ + labels/ from the labels branch
+tools/fetch_labels.sh        # pulls YOLO labels/ from the labels branch
 ```
 
 ### COCO JSON
