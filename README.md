@@ -17,7 +17,7 @@ Total size is about 3.2 GB (images are the original COCO JPEGs, unmodified).
 
 ## Branches (each under 1 GB)
 
-To keep every branch under 1 GB, the train images are split across separate branches with independent history:
+To keep every branch under 1 GB, labels and train images are on separate branches with independent history:
 
 | Branch | Contents | Size |
 |---|---|---:|
